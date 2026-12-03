@@ -27,9 +27,11 @@ class InventoryPage(BasePage):
         return len(self.find_all(self.PRODUCT))
 
     def product_names(self):
+        self.find(self.PRODUCT_LIST)   # 상품 목록이 뜰 때까지 기다림
         return [e.text for e in self.find_all(self.PRODUCT_NAME)]
 
     def product_prices(self):
+        self.find(self.PRODUCT_LIST)   # 상품 목록이 뜰 때까지 기다림
         return [self.to_price(e.text) for e in self.find_all(self.PRODUCT_PRICE)]
 
     def sort_by(self, option):
@@ -39,9 +41,11 @@ class InventoryPage(BasePage):
     # 상품 버튼 id는 "add-to-cart-상품이름" 형태 (예: sauce-labs-backpack)
     def add_to_cart(self, product_id):
         self.click(f"#add-to-cart-{product_id}")
+        self.find(f"#remove-{product_id}")        # 버튼이 Remove로 바뀔 때까지 기다림
 
     def remove_from_cart(self, product_id):
         self.click(f"#remove-{product_id}")
+        self.find(f"#add-to-cart-{product_id}")   # 버튼이 Add to cart로 돌아올 때까지 기다림
 
     def remove_button_text(self, product_id):
         return self.find(f"#remove-{product_id}").text

@@ -8,12 +8,25 @@ from selenium import webdriver
 from pages.login_page import LoginPage
 from pages.inventory_page import InventoryPage
 
-SCREENSHOT_DIR = "screenshots"
+RUN_TIME = datetime.now()                                    # 이번 실행 시작 시각
+RUN_DIR = os.path.join("reports", f"{RUN_TIME:%Y%m%d_%H%M%S}")  # 예: reports/20261203_153812
+SCREENSHOT_DIR = os.path.join(RUN_DIR, "screenshots")
 
 
 def pytest_addoption(parser):
     parser.addoption("--headless", action="store_true", help="브라우저 창 없이 실행")
 
+@pytest.hookimpl(tryfirst=True)
+def pytest_configure(config):
+    """실행마다 시간 폴더를 만들고, 리포트를 그 안에 저장"""
+    if not config.option.htmlpath:   # 직접 --html로 경로를 준 경우는 그대로 둠
+        os.makedirs(RUN_DIR, exist_ok=True)
+        config.option.htmlpath = os.path.join(RUN_DIR, "report.html")
+
+
+def pytest_html_report_title(report):
+    """리포트 안에 표시되는 제목"""
+    report.title = f"saucedemo 자동화 테스트 결과 ({RUN_TIME:%Y-%m-%d %H:%M})"
 
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):

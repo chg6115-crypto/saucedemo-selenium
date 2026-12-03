@@ -31,6 +31,7 @@ class CheckoutPage(BasePage):
         self.click(self.CONTINUE_BUTTON)
 
     def item_prices(self):
+        self.find(self.SUBTOTAL)   # 결제 요약 화면이 뜰 때까지 기다림
         return [self.to_price(e.text) for e in self.find_all(self.ITEM_PRICE)]
 
     def subtotal(self):
