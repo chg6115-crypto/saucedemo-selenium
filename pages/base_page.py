@@ -3,7 +3,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
-DELAY = 0.5    # 동작 사이 대기(초). 눈으로 볼 필요 없으면 0
+DELAY = 0    # 동작 사이 대기(초). 눈으로 볼 필요 없으면 0
 TIMEOUT = 10   # 요소를 기다리는 최대 시간(초)
 
 

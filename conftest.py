@@ -56,8 +56,11 @@ def login_page(driver):
     return page
 
 
-@pytest.fixture
-def inventory_page(login_page):
-    """시작 상태: standard_user로 로그인해서 상품 목록 화면에 있음"""
-    login_page.login("standard_user")
+USERS = ["standard_user", "problem_user", "error_user"]
+
+
+@pytest.fixture(params=USERS)
+def inventory_page(login_page, request):
+    """시작 상태: USERS의 계정으로 각각 로그인해서 상품 목록 화면에 있음"""
+    login_page.login(request.param)
     return InventoryPage(login_page.driver)
